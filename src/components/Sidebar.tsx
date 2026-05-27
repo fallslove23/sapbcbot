@@ -260,11 +260,13 @@ export default function Sidebar({
           });
         } else {
           setNotionTCodes(data.items || []);
-          // Automatically expand all categories on initial load or new search
+          // Expand categories only when user explicitly searched. Otherwise, keep them collapsed.
           const newExpanded: Record<string, boolean> = {};
-          (data.items || []).forEach((item: NotionTCode) => {
-            newExpanded[item.category || "분류 없음"] = true;
-          });
+          if (query) {
+            (data.items || []).forEach((item: NotionTCode) => {
+              newExpanded[item.category || "분류 없음"] = true;
+            });
+          }
           setExpandedCategories(newExpanded);
         }
         setNextCursor(data.nextCursor);
